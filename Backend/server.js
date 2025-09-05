@@ -21,7 +21,7 @@ const nodemailer = require('nodemailer');
 
 const { createClient } = require('redis');
 
-// Connect Redis client
+
 const redisClient = createClient({
   url: process.env.REDIS_URL,
   socket: {
@@ -33,8 +33,8 @@ const redisClient = createClient({
 redisClient.on("error", (err) => console.error("Redis Client Error", err));
 
 redisClient.connect()
-  .then(() => console.log("✅ Redis connected"))
-  .catch(err => console.error("❌ Redis connection error:", err));
+  .then(() => console.log(" Redis connected"))
+  .catch(err => console.error(" Redis connection error:", err));
 
 
 
@@ -44,7 +44,7 @@ redisClient.connect()
     .then(() => console.log('MongoDB connected'))
     .catch(err => console.error('MongoDB connect error', err));
 
-  // Live users map: socketId -> { socketId, email, name }
+  
   const liveUsers = new Map();
 
  
